@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071b3d">
+<title>PAPALEGUAS HEADSHOT PRO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#123b78,#061329 65%);color:#eef6ff;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:22px 14px 14px;border-bottom:1px solid #2b75c9}
+.logo{font-weight:900;letter-spacing:2px;font-size:25px;color:#6ec6ff;text-shadow:0 0 18px #168bff}.sub{font-size:12px;letter-spacing:4px;color:#d7eaff}
+main{max-width:650px;margin:auto;padding:16px}.panel{background:#0b2244dd;border:1px solid #2878c8;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 8px 25px #0005}
+h2{font-size:17px;margin:0 0 12px;color:#75caff}button{border:0;border-radius:12px;background:linear-gradient(135deg,#168cff,#0752b4);color:white;font-weight:bold;padding:13px 16px;font-size:15px;width:100%;margin-top:9px}
+button:active{transform:scale(.98)}.target-area{height:300px;position:relative;background:linear-gradient(135deg,#06152b,#102e55);border:1px solid #317fc9;border-radius:14px;overflow:hidden;touch-action:manipulation}
+.target{position:absolute;width:58px;height:58px;border:4px solid #ff4e69;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 15px #ff315b;cursor:pointer}
+.target:after{content:"";width:18px;height:18px;background:#ff4e69;border-radius:50%}
+.stat{display:flex;justify-content:space-between;gap:8px;text-align:center}.stat div{flex:1;background:#06172f;border-radius:12px;padding:12px 5px}.num{font-size:24px;font-weight:800;color:#70c8ff}.small{font-size:11px;color:#b8d4f2}
+label{display:block;margin:12px 0 6px;color:#cce4ff}input[type=range]{width:100%;accent-color:#35a5ff}.note{font-size:12px;line-height:1.5;color:#c1d8f1}
+</style></head>
+<body>
+<header><div class="logo">PAPALEGUAS</div><div class="sub">HEADSHOT PRO</div></header>
+<main>
+<section class="panel"><h2>🎯 Treino de precisão</h2><p class="note">Toque no alvo o mais rápido possível. Este é um simulador independente: não altera nem se conecta ao Free Fire.</p>
+<div class="stat"><div><div class="num" id="score">0</div><div class="small">PONTOS</div></div><div><div class="num" id="time">30</div><div class="small">SEGUNDOS</div></div><div><div class="num" id="hits">0</div><div class="small">ACERTOS</div></div></div>
+<div class="target-area" id="arena"><div class="target" id="target" style="left:40%;top:40%;display:none"></div></div>
+<button id="start">COMEÇAR TREINO</button><p class="note" id="message">Prepare sua mira e comece quando estiver pronto.</p></section>
+<section class="panel"><h2>⚙️ Ajuste de sensibilidade</h2><p class="note">Use como bloco de anotações para testar configurações no próprio jogo. Os valores não são aplicados automaticamente.</p>
+<label>Geral: <b id="v1">90</b></label><input id="r1" type="range" min="0" max="200" value="90">
+<label>Ponto vermelho: <b id="v2">85</b></label><input id="r2" type="range" min="0" max="200" value="85">
+<label>Mira 2x: <b id="v3">80</b></label><input id="r3" type="range" min="0" max="200" value="80">
+<label>Mira 4x: <b id="v4">75</b></label><input id="r4" type="range" min="0" max="200" value="75">
+<button id="save">SALVAR MINHAS CONFIGURAÇÕES</button><p class="note" id="saved"></p></section>
+<footer class="note" style="text-align:center;padding:12px">PAPALEGUAS HEADSHOT PRO • Versão demonstrativa</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let score=0,hits=0,left=30,timer=null,running=false;
+function move(){const a=$('arena'),t=$('target');let x=Math.random()*(a.clientWidth-62),y=Math.random()*(a.clientHeight-62);t.style.left=x+'px';t.style.top=y+'px'}
+function finish(){running=false;clearInterval(timer);$('target').style.display='none';$('message').textContent=`Treino finalizado! Você fez ${score} pontos e acertou ${hits} alvos.`;$('start').textContent='TREINAR NOVAMENTE'}
+$('target').onclick=()=>{if(!running)return;score+=10;hits++;$('score').textContent=score;$('hits').textContent=hits;move()};
+$('start').onclick=()=>{if(running)return;score=0;hits=0;left=30;running=true;$('score').textContent=0;$('hits').textContent=0;$('time').textContent=30;$('message').textContent='Valendo! Toque nos alvos.';$('target').style.display='grid';$('start').textContent='TREINO EM ANDAMENTO';move();timer=setInterval(()=>{left--;$('time').textContent=left;if(left<=0)finish()},1000)};
+[1,2,3,4].forEach(i=>{$('r'+i).oninput=e=>$('v'+i).textContent=e.target.value});
+$('save').onclick=()=>{let vals=[1,2,3,4].map(i=>$('r'+i).value);$('saved').textContent='Configurações anotadas: Geral '+vals[0]+' • Ponto vermelho '+vals[1]+' • 2x '+vals[2]+' • 4x '+vals[3]+'.'};
+</script></body></html>
